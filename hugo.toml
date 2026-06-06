@@ -1,0 +1,64 @@
+baseURL = "https://klackfinity.pdillo.com/"
+languageCode = 'en-us'
+title = 'Klackfinity'
+theme = 'PaperMod'
+
+[params]
+  # Enables the Hero section on the homepage
+  [params.homeInfoParams]
+    Title = "Welcome to Klackfinity 🛹"
+    Content = """
+The open-source, infinitely scalable, Gridfinity-compatible concrete fingerboard plaza. 
+
+Drop the sticky tack. Lock your ledges to the 42mm grid. Build a new skate spot every single session.
+"""
+
+  # Add quick-link buttons under the Hero text
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/yourusername/klackfinity"
+  [[params.socialIcons]]
+    name = "youtube"
+    url = "https://youtube.com/yourchannel"
+
+[menu]
+  [[menu.main]]
+    identifier = "system"
+    name = "The System"
+    url = "/system/"
+    weight = 10
+
+  [[menu.main]]
+    identifier = "blocks"
+    name = "Concrete"
+    url = "/blocks/"
+    weight = 20
+
+  [[menu.main]]
+    identifier = "molds"
+    name = "Molds & Hardware"
+    url = "/molds/"
+    weight = 30
+
+  [[menu.main]]
+    identifier = "decks"
+    name = "Decks"
+    url = "/decks/"
+    weight = 40
+
+  [[menu.main]]
+    identifier = "tools"
+    name = "Generators"
+    url = "/tools/"
+    weight = 50
+
+  [[menu.main]]
+    identifier = "showcase"
+    name = "Showcase"
+    url = "/showcase/"
+    weight = 60
+
+  [markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
