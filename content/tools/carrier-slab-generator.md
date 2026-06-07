@@ -8,7 +8,7 @@ Adjust the sliders below to generate a custom-sized carrier slab for your concre
 
 <div style="width: 100%; height: 600px; border: 1px solid #333; border-radius: 8px; overflow: hidden;">
   <iframe 
-    src="http://local.fingerboard.com/demo.html?uri=http://local.fingerboard.com/jscad/footer-generator.js" 
+    src="https://jscad.app/#https://klackfinity.pdillo.com/jscad/footer-generator.js" 
     width="100%" 
     height="100%" 
     frameborder="0">

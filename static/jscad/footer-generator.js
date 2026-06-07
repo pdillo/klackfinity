@@ -1,4 +1,4 @@
-// --- KLACKFINITY CARRIER SLAB GENERATOR (With Magnet Toggle) ---
+// --- KLACKFINITY CARRIER SLAB GENERATOR (Legacy 1/3 & 2/3 Ratio Math) ---
 
 const { primitives, booleans, hulls, transforms } = require("@jscad/modeling");
 const { cuboid, cylinder } = primitives;
@@ -20,7 +20,7 @@ const getParameterDefinitions = () => {
     {
       name: "gridY",
       type: "int",
-      initial: 6,
+      initial: 2,
       min: 1,
       max: 10,
       caption: "Grid Length (Y units)",
@@ -51,7 +51,7 @@ const getParameterDefinitions = () => {
       type: "checkbox",
       checked: false,
       caption: "Include Magnet/Screw Holes",
-    }, // <-- The new toggle!
+    },
   ];
 };
 
@@ -97,10 +97,9 @@ const main = (params) => {
 
     let footBody = union(hull(bot, mid1), hull(mid1, mid2), hull(mid2, top));
 
-    // Only punch out the holes if the checkbox is active
     if (params.magnetHoles) {
       const d_hole = 26.0;
-      const r_hole = 3.25; // 6.5mm diameter standard Gridfinity hole
+      const r_hole = 3.25;
       const h_hole = 2.4;
       let holes = [];
 
@@ -120,7 +119,7 @@ const main = (params) => {
     return footBody;
   };
 
-  // Generate the 3D Foot pattern
+  // Generate the Gridfinity feet matrix
   const singleFoot = makeFoot();
   for (let x = 0; x < params.gridX; x++) {
     for (let y = 0; y < params.gridY; y++) {
@@ -135,34 +134,33 @@ const main = (params) => {
   );
   parts.push(slab);
 
-  // --- COMPONENT C: DOWELS & ARRESTING HEADS ---
+  // --- COMPONENT C: RATIO-BASED DOWEL PEGS ---
   if (params.dowelType !== "none") {
     const peg_r = (0.5 * inch) / 2;
     const peg_h = 0.25 * inch;
     const r_taper = 0.75;
     const z_start = 4.15 + slabHeight;
 
-    let y_positions = [];
-    if (params.gridY <= 2) {
-      y_positions = [totalLength / 2];
-    } else {
-      y_positions = [u * 1, u * (params.gridY - 1)];
-    }
+    // Legacy Fractional Logic: 1/3 and 2/3 of total width
+    const spacingX = totalWidth / 3;
+    const x_positions = [1 * spacingX, 2 * spacingX];
 
-    y_positions.forEach((posY) => {
+    x_positions.forEach((posX) => {
+      // Create tapered cylinder
       const pegBase = translate(
-        [totalWidth / 2, posY, z_start + 0.05],
+        [posX, totalLength / 2, z_start + 0.05],
         cylinder({ radius: peg_r, height: 0.1 }),
       );
       const pegTop = translate(
-        [totalWidth / 2, posY, z_start + peg_h - 0.05],
+        [posX, totalLength / 2, z_start + peg_h - 0.05],
         cylinder({ radius: peg_r - r_taper, height: 0.1 }),
       );
       let peg = hull(pegBase, pegTop);
 
+      // Handle the "Arrested" head type option
       if (params.dowelType === "arrested") {
         const head = translate(
-          [totalWidth / 2, posY, z_start + peg_h + 1.5],
+          [posX, totalLength / 2, z_start + peg_h + 1.5],
           cylinder({ radius: peg_r + 2.0, height: 3.0 }),
         );
         peg = union(peg, head);

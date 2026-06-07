@@ -31,7 +31,7 @@ Drop the sticky tack. Lock your ledges to the 42mm grid. Build a new skate spot 
   [[menu.main]]
     identifier = "blocks"
     name = "Concrete"
-    url = "/blocks/"
+    url = "/concrete/"
     weight = 20
 
   [[menu.main]]
